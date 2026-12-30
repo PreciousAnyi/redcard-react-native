@@ -1,0 +1,77 @@
+{
+  "expo": {
+    "name": "RedCard",
+    "slug": "redcard-react-native",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "redcard",
+    "userInterfaceStyle": "automatic",
+    "description": "Exam offences, points and appeals, handled fairly.",
+    "ios": {
+      "bundleIdentifier": "com.preciousifeanyi.redcard",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "CADisableMinimumFrameDurationOnPhone": true
+      }
+    },
+    "android": {
+      "package": "com.preciousifeanyi.redcard",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#BE0F17",
+        "foregroundImage": "./assets/images/android-foreground.png",
+        "monochromeImage": "./assets/images/android-foreground.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ]
+    },
+    "web": {
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#BE0F17",
+          "image": "./assets/images/splash.png",
+          "imageWidth": 130
+        }
+      ],
+      "expo-font",
+      "expo-image",
+      "expo-secure-store",
+      "expo-sharing",
+      "expo-status-bar",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "RedCard uses the camera to scan student ID codes and to photograph attendance sheets and evidence.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "RedCard uses the photos you choose as evidence or attendance sheets.",
+          "cameraPermission": "RedCard uses the camera to scan student ID codes and to photograph attendance sheets and evidence.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-asset"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
