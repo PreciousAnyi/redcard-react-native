@@ -60,7 +60,7 @@ The API is described at http://localhost:4200/api/docs. Settings are environment
 | `PROXIES` | How many proxies stand in front, so limits see the real visitor |
 | `WEB_DIR` | Folder of the exported web app, if the server should serve it |
 
-`docker-compose.yml` runs the web app, the API and PostgreSQL together.
+`docker-compose.yml` runs the web app, the API and PostgreSQL together, behind a proxy that handles HTTPS. It needs `DB_PASSWORD` and `JWT_SECRET`, then `docker compose up -d --build`.
 
 ## Checks
 
