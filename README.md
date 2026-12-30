@@ -4,6 +4,8 @@ RedCard records exam offences fairly. An invigilator issues a card in the hall, 
 
 It is a full rebuild, in React Native, of an earlier Kotlin app, with a new design and its own server.
 
+**Live demo:** https://redcard.preciousifeanyi.com (choose **Try the demo**)
+
 ![Student record, issuing a card, a card's history, the admin home and dark mode](docs/screens.png)
 
 ## What it does
