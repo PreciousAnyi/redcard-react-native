@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, { useAnimatedProps, useSharedValue } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
-import { scheduleOnRN } from 'react-native-worklets';
+import { scheduleOnRN, scheduleOnUI } from 'react-native-worklets';
 
 import { useTheme } from '@/lib/theme';
 import { ArrowCounterClockwiseIcon, CheckIcon } from './icons';
@@ -24,7 +24,9 @@ export function SignaturePad({ onDone, name }: { onDone: (path: string) => void;
   const scale = useSharedValue(1);
   const line = useSharedValue('');
   const pan = useMemo(() => {
-    const keep = (stroke: string): void => { setStrokes((list) => [...list, stroke]); requestAnimationFrame(() => line.set('')); };
+    // A quick second stroke may have started by now, and must not lose its first points.
+    const clear = (stroke: string): void => { 'worklet'; if (line.get() === stroke) line.set(''); };
+    const keep = (stroke: string): void => { setStrokes((list) => [...list, stroke]); requestAnimationFrame(() => scheduleOnUI(clear, stroke)); };
     const at = (x: number, y: number): string => { 'worklet'; const point = (value: number, max: number): number => Math.round(Math.max(0, Math.min(max, value * scale.get())) * 10) / 10; return `${point(x, 300)} ${point(y, 130)}`; };
     return Gesture.Pan().minDistance(0)
       .onBegin((event) => { line.set(`M${at(event.x, event.y)}`); })

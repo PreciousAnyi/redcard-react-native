@@ -2,7 +2,7 @@ const DAY = 86_400_000;
 const midnight = (time: number): number => new Date(time).setHours(0, 0, 0, 0);
 export const daysBetween = (from: number, to: number): number => Math.round((midnight(to) - midnight(from)) / DAY);
 
-export const clock = (time: number): string => new Date(time).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(' ', '').toLowerCase().replace(':00', '');
+export const clock = (time: number): string => new Date(time).toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true }).replace(/\s/g, '').toLowerCase().replace(':00', '');
 export const dayMonth = (time: number): string => new Date(time).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 export const longDate = (time: number): string => new Date(time).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
 export const month = (time: number): string => new Date(time).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });

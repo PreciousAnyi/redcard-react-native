@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { after, before, test } from 'node:test';
 
-import { LIVE_EXAM, sampleSignature } from '../../shared/seed.ts';
+import { LIVE_EXAM } from '../../shared/seed.ts';
 import { createApp } from '../src/app.ts';
 import { openDb, type Db } from '../src/db.ts';
 
@@ -27,7 +27,7 @@ async function call(method: string, path: string, body?: unknown, token?: string
 }
 const demo = async (role: string) => (await call('POST', '/demo', { role })).body;
 const become = async (token: string, role: string) => (await call('POST', '/demo/switch', { role }, token)).body.access as string;
-const signatures = [['invigilator', 'i1'], ['chief', 'i3'], ['officer', 'i4']].map(([as, userId]) => ({ as, userId, path: sampleSignature(as as 'chief') }));
+const signatures = [['invigilator', 'i1'], ['chief', 'i3'], ['officer', 'i4']].map(([as, userId]) => ({ as, userId, path: 'M42 82 L74.5 66 L98 72 M110 40.2 L120 90 L160 71' }));
 const card = (studentId: string, offenceId: string, more = {}) => ({ examId: LIVE_EXAM, studentId, offenceId, signatures, ...more });
 
 test('a demo opens a private school', async () => {
@@ -84,6 +84,9 @@ test('a card is refused without sign-in, for the wrong role, twice, or with a mi
   const both = await Promise.all([call('POST', '/cards', card('s2', 'o2'), access), call('POST', '/cards', card('s2', 'o2'), access)]);
   assert.deepEqual(both.map((item) => item.status).sort(), [201, 409], 'two taps make one card');
   assert.equal((await call('POST', '/cards', card('s3', 'o2', { photo: 'data:image/png;base64,aGVsbG8=' }), access)).status, 400);
+  // A stroke with no start once closed the Android app for everyone who opened the card.
+  for (const path of [' L91.5 42.4 L10 10', 'M10 10', 'M10 10 L', 'M1 1 LL2 2', 'M..,,--'])
+    assert.equal((await call('POST', '/cards', card('s3', 'o2', { signatures: signatures.map((item) => ({ ...item, path })) }), access)).status, 400, path);
 });
 
 test('attendance, sheets and pictures', async () => {

@@ -2,6 +2,9 @@ import { z } from '@hono/zod-openapi';
 
 import type * as Shared from '../../shared/types.ts';
 
+/** Whole strokes only. Android's drawing code closes the app on a path it cannot read, so a bad one must never be stored. */
+const STROKES = /^M\d{1,3}(\.\d)? \d{1,3}(\.\d)?( [ML]\d{1,3}(\.\d)? \d{1,3}(\.\d)?)+$/;
+
 // These describe the answers in the API docs. `satisfies` stops them drifting from the app's own types.
 const Id = z.string().openapi({ example: 'card_mb1x2' });
 const Time = z.number().int().openapi({ description: 'Milliseconds since 1970', example: 1798622100000 });
@@ -12,7 +15,7 @@ export const OutcomeSchema = z.enum(['cleared', 'warning', 'suspended']);
 export const SignatureSchema = z.object({
   as: Signer,
   userId: z.string().min(1).max(60),
-  path: z.string().max(20_000).regex(/^M[\d\s.,MLCQ-]+$/, 'This signature could not be read.').openapi({ description: 'SVG path on a 300 x 130 pad', example: 'M42 82 L74 66 L98 72' }),
+  path: z.string().max(20_000).regex(STROKES, 'This signature could not be read.').openapi({ description: 'SVG path on a 300 x 130 pad', example: 'M42 82 L74 66 L98 72' }),
 }).openapi('Signature') satisfies z.ZodType<Shared.Signature>;
 const User = z.object({
   id: Id, no: z.string().openapi({ example: '20231129274' }), name: z.string(), role: Role, department: z.string(), level: z.string().optional(),
